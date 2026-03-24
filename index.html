@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exam Cheat Sheet — Image Processing & Renewable Energy</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --bg2: #141720;
+    --bg3: #1b1f2b;
+    --card: #1e2233;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #e8eaf0;
+    --muted: #8a8fa8;
+    --ip-accent: #7c6fef;
+    --ip-light: #a99ff5;
+    --re-accent: #f59e2e;
+    --re-light: #fbc86e;
+    --tag-bg: rgba(124,111,239,0.15);
+    --re-tag-bg: rgba(245,158,46,0.13);
+    --green: #3ecf8e;
+    --red: #f87171;
+    --teal: #22d3ee;
+    --pink: #f472b6;
+    --must-bg: rgba(62,207,142,0.08);
+    --must-border: rgba(62,207,142,0.3);
+    --step-bg: rgba(124,111,239,0.1);
+    --table-head: rgba(255,255,255,0.06);
+    --table-alt: rgba(255,255,255,0.025);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  /* ─── HEADER ─── */
+  .site-header {
+    background: linear-gradient(135deg, #13152a 0%, #1a1040 50%, #0d1a2a 100%);
+    border-bottom: 1px solid var(--border2);
+    padding: 40px 40px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(124,111,239,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(245,158,46,0.08) 0%, transparent 50%);
+  }
+  .header-inner { position: relative; max-width: 1200px; margin: 0 auto; }
+  .header-label { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+  .header-title { font-family: 'Syne', sans-serif; font-size: clamp(26px, 5vw, 42px); font-weight: 800; line-height: 1.1; margin-bottom: 14px; }
+  .header-title span.ip { color: var(--ip-light); }
+  .header-title span.re { color: var(--re-light); }
+  .header-meta { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500; font-family: 'IBM Plex Mono', monospace; }
+  .badge-ip { background: rgba(124,111,239,0.18); border: 1px solid rgba(124,111,239,0.3); color: var(--ip-light); }
+  .badge-re { background: rgba(245,158,46,0.15); border: 1px solid rgba(245,158,46,0.25); color: var(--re-light); }
+  .badge-info { background: rgba(34,211,238,0.1); border: 1px solid rgba(34,211,238,0.2); color: var(--teal); }
+
+  /* ─── LAYOUT ─── */
+  .wrapper { max-width: 1200px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  /* ─── SUBJECT HEADER ─── */
+  .subject-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    padding: 20px 24px;
+    border-radius: 10px 10px 0 0;
+    margin-top: 48px;
+    letter-spacing: 0.01em;
+    border-bottom: 2px solid;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .subject-title.ip { background: rgba(124,111,239,0.1); border-color: var(--ip-accent); color: var(--ip-light); }
+  .subject-title.re { background: rgba(245,158,46,0.09); border-color: var(--re-accent); color: var(--re-light); }
+  .subject-icon { font-size: 20px; }
+
+  /* ─── MODULE CARD ─── */
+  .module {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0 0 10px 10px;
+    margin-bottom: 4px;
+    overflow: hidden;
+  }
+  .module + .module { border-radius: 10px; margin-top: 6px; }
+
+  .module-header {
+    padding: 16px 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    user-select: none;
+    transition: background 0.2s;
+  }
+  .module-header:hover { background: rgba(255,255,255,0.03); }
+  .module-header.ip-mod { border-left: 3px solid var(--ip-accent); }
+  .module-header.re-mod { border-left: 3px solid var(--re-accent); }
+
+  .module-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .module-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; }
+  .module-title.ip { color: var(--ip-light); }
+  .module-title.re { color: var(--re-light); }
+  .chevron { color: var(--muted); font-size: 18px; transition: transform 0.3s; flex-shrink: 0; }
+  .chevron.open { transform: rotate(180deg); }
+
+  .module-body { padding: 0 24px 24px; display: none; }
+  .module-body.open { display: block; }
+
+  /* ─── SECTION ─── */
+  .section { margin-top: 20px; }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+
+  /* ─── BULLETS ─── */
+  ul.sheet { list-style: none; padding: 0; }
+  ul.sheet li {
+    padding: 4px 0 4px 18px;
+    position: relative;
+    color: var(--text);
+    font-size: 13.5px;
+  }
+  ul.sheet li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--muted);
+    font-size: 10px;
+    top: 7px;
+  }
+
+  strong, b { font-weight: 600; }
+  .ip strong, .ip-content strong { color: var(--ip-light); }
+  .re-content strong { color: var(--re-light); }
+
+  /* ─── TAGS / KEYWORDS ─── */
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+  .tag-ip { background: var(--tag-bg); border: 1px solid rgba(124,111,239,0.25); color: var(--ip-light); }
+  .tag-re { background: var(--re-tag-bg); border: 1px solid rgba(245,158,46,0.22); color: var(--re-light); }
+  .tag-g { background: rgba(62,207,142,0.1); border: 1px solid rgba(62,207,142,0.25); color: var(--green); }
+  .tag-t { background: rgba(34,211,238,0.08); border: 1px solid rgba(34,211,238,0.2); color: var(--teal); }
+
+  /* ─── TABLES ─── */
+  .tbl-wrap { overflow-x: auto; margin-top: 10px; border-radius: 8px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: var(--table-head);
+    padding: 9px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border2);
+  }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: var(--table-alt); }
+  .cell-ip { color: var(--ip-light); font-weight: 500; }
+  .cell-re { color: var(--re-light); font-weight: 500; }
+  .cell-g { color: var(--green); font-weight: 500; }
+  .cell-t { color: var(--teal); font-weight: 500; }
+
+  /* ─── NUMBERED STEPS ─── */
+  ol.steps { list-style: none; padding: 0; counter-reset: step-counter; }
+  ol.steps li {
+    counter-increment: step-counter;
+    padding: 7px 12px 7px 40px;
+    position: relative;
+    background: var(--step-bg);
+    border-left: 2px solid var(--ip-accent);
+    margin-bottom: 4px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13.5px;
+  }
+  ol.steps.re-steps li { border-left-color: var(--re-accent); background: rgba(245,158,46,0.06); }
+  ol.steps li::before {
+    content: counter(step-counter);
+    position: absolute; left: 10px; top: 7px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; font-weight: 600;
+    background: var(--ip-accent);
+    color: #fff;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    line-height: 1;
+    padding-left: 0;
+  }
+  ol.steps.re-steps li::before { background: var(--re-accent); }
+
+  /* ─── MUST REMEMBER ─── */
+  .must-remember {
+    background: var(--must-bg);
+    border: 1px solid var(--must-border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-top: 20px;
+  }
+  .must-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--green);
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .must-title::before { content: '★'; font-size: 13px; }
+  .must-remember ul { list-style: none; padding: 0; }
+  .must-remember ul li {
+    padding: 4px 0 4px 18px;
+    position: relative;
+    font-size: 13.5px;
+    color: #c8edda;
+  }
+  .must-remember ul li::before {
+    content: '✓';
+    position: absolute; left: 0;
+    color: var(--green);
+    font-size: 12px;
+    top: 5px;
+  }
+
+  /* ─── DEFINITION BOX ─── */
+  .def-box {
+    background: rgba(255,255,255,0.03);
+    border-left: 3px solid var(--ip-accent);
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 13.5px;
+  }
+  .def-box.re-def { border-left-color: var(--re-accent); }
+  .def-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ip-light);
+    margin-bottom: 4px;
+  }
+  .def-box.re-def .def-label { color: var(--re-light); }
+
+  /* ─── 2-col grid ─── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+  @media (max-width: 680px) { .two-col { grid-template-columns: 1fr; } }
+
+  .mini-card {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .mini-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .mini-title.ip { color: var(--ip-light); }
+  .mini-title.re { color: var(--re-light); }
+
+  /* ─── TOC NAV ─── */
+  .toc { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin-bottom: 32px; }
+  .toc-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; }
+  .toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 600px) { .toc-grid { grid-template-columns: 1fr; } }
+  .toc-group-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 8px; font-family: 'IBM Plex Mono', monospace; }
+  .toc-item { font-size: 12.5px; color: var(--text); padding: 2px 0; opacity: 0.85; }
+
+  hr.divider { border: none; border-top: 1px solid var(--border); margin: 6px 0; }
+
+  /* toggle open all button */
+  .toggle-all {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; font-weight: 500;
+    padding: 6px 14px; border-radius: 20px;
+    border: 1px solid var(--border2);
+    background: transparent; color: var(--muted);
+    cursor: pointer; transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .toggle-all:hover { background: rgba(255,255,255,0.06); color: var(--text); }
+
+  .formula { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; background: rgba(255,255,255,0.05); padding: 2px 8px; border-radius: 4px; color: var(--teal); }
+  code { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; background: rgba(255,255,255,0.05); padding: 2px 7px; border-radius: 4px; color: var(--green); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-label">End-Semester Rapid Revision</div>
+    <h1 class="header-title">
+      <span class="ip">Image Processing</span><br>
+      <span class="re">Renewable Energy Systems</span>
+    </h1>
+    <div class="header-meta">
+      <span class="badge badge-ip">◆ Subject 1 · IP</span>
+      <span class="badge badge-re">◈ Subject 2 · Renewable Energy</span>
+      <span class="badge badge-info">5 Modules Each · 10 Total</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrapper">
+
+  <!-- TOC -->
+  <div class="toc">
+    <div class="toc-title" style="display:flex;justify-content:space-between;align-items:center;">
+      <span>Quick Navigation</span>
+      <button class="toggle-all" onclick="toggleAll()">Expand All</button>
+    </div>
+    <div class="toc-grid">
+      <div>
+        <div class="toc-group-title" style="color:var(--ip-light)">◆ Image Processing</div>
+        <div class="toc-item">Module I — Image Processing Fundamentals</div>
+        <div class="toc-item">Module II — Image Enhancement</div>
+        <div class="toc-item">Module III — Image Transforms</div>
+        <div class="toc-item">Module IV — Applications & Vision</div>
+        <div class="toc-item">Module V — Robot Vision & ROS</div>
+      </div>
+      <div>
+        <div class="toc-group-title" style="color:var(--re-light)">◈ Renewable Energy</div>
+        <div class="toc-item">Module I — Solar Radiation & PV</div>
+        <div class="toc-item">Module II — Wind Energy</div>
+        <div class="toc-item">Module III — Biomass Energy</div>
+        <div class="toc-item">Module IV — Hydro &amp; Ocean Energy</div>
+        <div class="toc-item">Module V — Geothermal, Hydrogen &amp; Fuel Cells</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SUBJECT 1: IMAGE PROCESSING                 -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="subject-title ip">
+    <span class="subject-icon">◆</span>
+    Subject 1 · Digital Image Processing
+  </div>
+
+  <!-- IP Module I -->
+  <div class="module ip-content">
+    <div class="module-header ip-mod" onclick="toggle(this)">
+      <div>
+        <div class="module-num">Module I</div>
+        <div class="module-title ip">Image Processing Fundamentals</div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="module-body open">
+
+      <div class="section">
+        <div class="section-title">Elements of an Image Processing System</div>
+        <ul class="sheet">
+          <li><strong>Image Acquisition</strong> → Sensor + Digitizer converts physical scene to digital image</li>
+          <li><strong>Storage</strong>: Short-term (frame buffer) | Long-term (disk/database)</li>
+          <li><strong>Processing</strong>: Filtering, enhancement, segmentation, recognition</li>
+          <li><strong>Display/Output</strong>: Monitor, printer, file export</li>
+        </ul>
+        <div class="def-box">
+          <div class="def-label">Key Definition</div>
+          A <strong>digital image</strong> is a 2D function <span class="formula">f(x, y)</span> where x, y are spatial coordinates and the amplitude is the <strong>intensity/gray level</strong> at that point.
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Image Formation & Sampling</div>
+        <div class="two-col">
+          <div class="mini-card">
+            <div class="mini-title ip">Sampling</div>
+            <ul class="sheet">
+              <li>Digitizing the <strong>coordinates (x, y)</strong></li>
+              <li>Determines <strong>spatial resolution</strong></li>
+              <li>Nyquist rate: sample ≥ 2× max frequency</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <div class="mini-title ip">Quantization</div>
+            <ul class="sheet">
+              <li>Digitizing the <strong>amplitude f(x,y)</strong></li>
+              <li>Determines <strong>gray-level resolution</strong></li>
+              <li><strong>L = 2<sup>k</sup></strong> gray levels (k = bits/pixel)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Pixel Relationships</div>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Concept</th><th>Definition</th><th>Example</th></tr>
+            <tr><td><strong class="cell-ip">4-Neighbors N₄(p)</strong></td><td>Top, Bottom, Left, Right pixels</td><td>Cross pattern</td></tr>
+            <tr><td><strong class="cell-ip">8-Neighbors N₈(p)</strong></td><td>4-neighbors + 4 diagonals</td><td>3×3 grid around p</td></tr>
+            <tr><td><strong class="cell-ip">Diagonal Neighbors N_D(p)</strong></td><td>Only 4 diagonal pixels</td><td>Corner pixels</td></tr>
+            <tr><td><strong class="cell-ip">Adjacency</strong></td><td>Two pixels share edge/diagonal + same gray value</td><td>4-, 8-, m-adjacency</td></tr>
+            <tr><td><strong class="cell-ip">Connectivity</strong></td><td>Path exists between two pixels</td><td>4-connected or 8-connected</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Distance Measures</div>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Distance Type</th><th>Formula</th><th>Shape of Contour</th></tr>
+            <tr><td><strong class="cell-ip">Euclidean D_e</strong></td><td><span class="formula">√[(x-s)²+(y-t)²]</span></td><td>Circle</td></tr>
+            <tr><td><strong class="cell-ip">City-block D₄</strong></td><td><span class="formula">|x-s| + |y-t|</span></td><td>Diamond</td></tr>
+            <tr><td><strong class="cell-ip">Chessboard D₈</strong></td><td><span class="formula">max(|x-s|, |y-t|)</span></td><td>Square</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Image Geometry Operations</div>
+        <ul class="sheet">
+          <li><strong>Scaling</strong>: Enlarging or shrinking image (nearest neighbor or bilinear interpolation)</li>
+          <li><strong>Rotation</strong>: Rotating image by angle θ around origin</li>
+          <li><strong>Translation</strong>: Shifting image by (t_x, t_y)</li>
+          <li><strong>Affine Transformation</strong>: Combination of above; preserves parallelism</li>
+          <li><strong>Perspective Transformation</strong>: Preserves lines but not parallelism</li>
+        </ul>
+      </div>
+
+      <div class="must-remember">
+        <div class="must-title">Must-Remember</div>
+        <ul>
+          <li><strong>Sampling = spatial resolution</strong>; Quantization = gray-level resolution — they are independent processes.</li>
+          <li><strong>4-connectivity uses D₄ (city-block)</strong> distance; 8-connectivity uses D₈ (chessboard) distance — match connectivity to distance type.</li>
+          <li>A digital image stores <strong>f(x,y) as a 2D matrix</strong> — image size M×N with k bits/pixel → storage = M×N×k bits.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- IP Module II -->
+  <div class="module ip-content">
+    <div class="module-header ip-mod" onclick="toggle(this)">
+      <div>
+        <div class="module-num">Module II</div>
+        <div class="module-title ip">Image Enhancement</div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="module-body open">
+
+      <div class="section">
+        <div class="section-title">Spatial vs Frequency Domain</div>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Property</th><th class="cell-ip">Spatial Domain</th><th class="cell-t">Frequency Domain</th></tr>
+            <tr><td><strong>Works on</strong></td><td>Pixel values directly</td><td>Frequency components (DFT)</td></tr>
+            <tr><td><strong>Operation</strong></td><td>Point/mask operations</td><td>Filtering in F-domain</td></tr>
+            <tr><td><strong>Notation</strong></td><td><span class="formula">g(x,y) = T[f(x,y)]</span></td><td><span class="formula">G(u,v) = H(u,v)·F(u,v)</span></td></tr>
+            <tr><td><strong>Example ops</strong></td><td>Histogram EQ, contrast stretch</td><td>Low-pass, high-pass, bandpass</td></tr>
+            <tr><td><strong>Speed</strong></td><td>Faster for small kernels</td><td>Faster for large kernels (FFT)</td></tr>
+            <tr><td><strong>Edge effects</strong></td><td>Minimal</td><td>Gibbs phenomenon / ringing</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Spatial Domain Methods</div>
+        <div class="two-col">
+          <div class="mini-card">
+            <div class="mini-title ip">Contrast Stretching</div>
+            <ul class="sheet">
+              <li>Expands narrow range of intensities to full range [0, L-1]</li>
+              <li>Linear mapping using <strong>min-max normalization</strong></li>
+              <li>Formula: <span class="formula">s = (r - r_min)/(r_max - r_min) × (L-1)</span></li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <div class="mini-title ip">Gray-Level Slicing</div>
+            <ul class="sheet">
+              <li>Highlights a specific range of gray levels</li>
+              <li><strong>With background</strong>: keeps rest of image</li>
+              <li><strong>Without background</strong>: binary output</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Histogram Techniques</div>
+        <ul class="sheet">
+          <li><strong>Histogram</strong>: Plot of frequency of each gray level in image</li>
+          <li><strong>Histogram Equalization</strong>: Spreads intensity values to cover full range → improves contrast automatically using CDF</li>
+          <li>Algorithm: <span class="formula">s_k = (L-1)/MN · Σ n_j</span> (cumulative sum normalized)</li>
+          <li><strong>Histogram Specification (Matching)</strong>: Transform histogram to match a target distribution</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Filtering & Smoothing</div>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Filter</th><th>Type</th><th>Effect</th><th>Key Note</th></tr>
+            <tr><td><strong class="cell-ip">Neighborhood Averaging</strong></td><td>Low-pass</td><td>Blur / smooth</td><td>Reduces noise but blurs edges</td></tr>
+            <tr><td><strong class="cell-ip">Median Filter</strong></td><td>Non-linear</td><td>Remove salt-pepper noise</td><td>Best for impulse noise; preserves edges</td></tr>
+            <tr><td><strong class="cell-ip">Gaussian Filter</strong></td><td>Low-pass</td><td>Smooth (weighted)</td><td>Isotropic; separable</td></tr>
+            <tr><td><strong class="cell-ip">Laplacian (∇²f)</strong></td><td>High-pass</td><td>Sharpening</td><td>2nd derivative; isotropic</td></tr>
+            <tr><td><strong class="cell-ip">Sobel / Prewitt</strong></td><td>High-pass</td><td>Edge detection</td><td>1st derivative; directional</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Edge Detection Steps (Canny Algorithm)</div>
+        <ol class="steps">
+          <li>Apply <strong>Gaussian smoothing</strong> to reduce noise</li>
+          <li>Compute gradient magnitude &amp; direction using <strong>Sobel operators</strong></li>
+          <li><strong>Non-maximum suppression</strong>: thin edges to 1-pixel width</li>
+          <li>Apply <strong>double thresholding</strong> (high T_H, low T_L)</li>
+          <li><strong>Edge tracking by hysteresis</strong>: connect strong and weak edges</li>
+        </ol>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Image Sharpening by Differentiation</div>
+        <ul class="sheet">
+          <li><strong>1st Derivative (Gradient)</strong>: Roberts, Sobel, Prewitt — sensitive to noise; produces thick edges</li>
+          <li><strong>2nd Derivative (Laplacian)</strong>: Sharpens by subtracting ∇²f from original: <span class="formula">g = f - c·∇²f</span></li>
+          <li><strong>Unsharp Masking</strong>: <span class="formula">g = f + k·(f - f_blurred)</span></li>
+          <li><strong>High-boost filtering</strong>: <span class="formula">g = A·f - f_blurred</span>, where A ≥ 1</li>
+        </ul>
+      </div>
+
+      <div class="must-remember">
+        <div class="must-title">Must-Remember</div>
+        <ul>
+          <li><strong>Median filter is best for salt-and-pepper noise</strong> — it's non-linear and preserves edges unlike averaging filters.</li>
+          <li><strong>Histogram equalization</strong> uses the CDF to remap intensities — a flat histogram means all gray levels are equally likely.</li>
+          <li><strong>Low-pass = blurring; High-pass = sharpening</strong> — in frequency domain, multiply H(u,v)·F(u,v); in spatial domain, convolve with mask.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- IP Module III -->
+  <div class="module ip-content">
+    <div class="module-header ip-mod" onclick="toggle(this)">
+      <div>
+        <div class="module-num">Module III</div>
+        <div class="module-title ip">Image Transforms</div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="module-body open">
+
+      <div class="section">
+        <div class="section-title">Fourier Transform (DFT)</div>
+        <div class="def-box">
+          <div class="def-label">2D DFT Formula</div>
+          Forward: <span class="formula">F(u,v) = ΣΣ f(x,y)·e^{-j2π(ux/M + vy/N)}</span><br>
+          Inverse: <span class="formula">f(x,y) = (1/MN)·ΣΣ F(u,v)·e^{j2π(ux/M + vy/N)}</span>
+        </div>
+        <ul class="sheet" style="margin-top:10px">
+          <li><strong>Average value F(0,0)</strong>: DC component = mean intensity of image × MN</li>
+          <li><strong>Magnitude</strong> |F(u,v)|: Frequency content; symmetric for real images</li>
+          <li><strong>Phase</strong> ∠F(u,v): Encodes structure / edges</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="section-title">DFT Properties (Exam Favourites)</div>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Property</th><th>Statement</th></tr>
+            <tr><td><strong class="cell-ip">Linearity</strong></td><td>DFT[af + bg] = a·DFT[f] + b·DFT[g]</td></tr>
+            <tr><td><strong class="cell-ip">Translation</strong></td><td>Shift in spatial → phase change in frequency</td></tr>
+            <tr><td><strong class="cell-ip">Rotation</strong></td><td>Rotation of f → same rotation of F(u,v)</td></tr>
+            <tr><td><strong class="cell-ip">Convolution Theorem</strong></td><td>f★h ↔ F(u,v)·H(u,v) (key for filtering!)</td></tr>
+            <tr><td><strong class="cell-ip">Separability</strong></td><td>2D DFT = two successive 1D DFTs</td></tr>
+            <tr><td><strong class="cell-ip">Periodicity</strong></td><td>F(u,v) = F(u+M, v) = F(u, v+N)</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">FFT Algorithm</div>
+        <ul class="sheet">
+          <li><strong>Cooley-Tukey FFT</strong>: Divide-and-conquer — splits DFT into even/odd parts</li>
+          <li>Complexity: <strong>O(N log N)</strong> vs O(N²) for DFT</li>
+          <li>Requires N = <strong>power of 2</strong> (zero-pad if needed)</li>
+          <li>Based on <strong>Butterfly structure</strong> with twiddle factors</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Transform Comparison (Exam Table)</div>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Transform</th><th>Basis Functions</th><th>Complex?</th><th>Energy Compaction</th><th>Key Use</th></tr>
+            <tr><td><strong class="cell-ip">DFT</strong></td><td>Complex exponentials</td><td>Yes</td><td>Medium</td><td>Frequency filtering</td></tr>
+            <tr><td><strong class="cell-ip">Walsh</strong></td><td>±1 square waves (Walsh functions)</td><td>No (real)</td><td>Low</td><td>Low-complexity systems</td></tr>
+            <tr><td><strong class="cell-ip">Hadamard</strong></td><td>±1 (ordered Walsh)</td><td>No (real)</td><td>Low</td><td>Fast computation</td></tr>
+            <tr><td><strong class="cell-ip">Haar</strong></td><td>Wavelet-like, hierarchical</td><td>No (real)</td><td>Good</td><td>Multiresolution</td></tr>
+            <tr><td><strong class="cell-ip">K-L (PCA)</strong></td><td>Eigenvectors of covariance</td><td>Real</td><td>Optimal (best!)</td><td>Compression, decorrelation</td></tr>
+            <tr><td><strong class="cell-ip">DCT</strong></td><td>Cosine functions</td><td>No (real)</td><td>Near-optimal</td><td>JPEG, video coding</td></tr>
+            <tr><td><strong class="cell-ip">Wavelet</strong></td><td>Scaled/shifted wavelets</td><td>Real/complex</td><td>Excellent</td><td>JPEG2000, multiresolution</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Wavelet Transform</div>
+        <ul class="sheet">
+          <li><strong>Multi-resolution analysis</strong>: Analyses image at multiple scales simultaneously</li>
+          <li>Decomposes into <strong>approximation (low-freq)</strong> + <strong>detail (high-freq)</strong> sub-bands</li>
+          <li><strong>DWT</strong>: Discrete Wavelet Transform; uses filter banks (HH, HL, LH, LL sub-bands)</li>
+          <li><strong>Compact support</strong>: Localised in both time and frequency (unlike DFT)</li>
+          <li>Used in <strong>JPEG 2000</strong> (vs DCT in JPEG)</li>
+        </ul>
+      </div>
+
+      <div class="must-remember">
+        <div class="must-title">Must-Remember</div>
+        <ul>
+          <li><strong>K-L transform gives optimal energy compaction</strong> but is data-dependent (requires computing eigenvectors) — DCT is near-optimal and fixed, so it's used in JPEG.</li>
+          <li>The <strong>Convolution Theorem</strong> is the #1 reason we use DFT in filtering: spatial convolution = pointwise multiplication in frequency domain.</li>
+          <li><strong>Wavelets = time-frequency localisation</strong>; DFT has no temporal localisation — wavelets solve this by using short basis functions at high freq, long ones at low freq.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- IP Module IV -->
+  <div class="module ip-content">
+    <div class="module-header ip-mod" onclick="toggle(this)">
+      <div>
+        <div class="module-num">Module IV</div>
+        <div class="module-title ip">Applications & Vision Algorithms</div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="module-body open">
+
+      <div class="section">
+        <div class="section-title">Sensor Data Processing</div>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Task</th><th>Method</th><th>Key Challenge</th></tr>
+            <tr><td><strong class="cell-ip">Sonar Data Mapping</strong></td><td>Range + bearing → 2D occupancy grid</td><td>Noise, wide beam angle</td></tr>
+            <tr><td><strong class="cell-ip">Laser Scan Alignment</strong></td><td>ICP (Iterative Closest Point) algorithm</td><td>Correspondence matching</td></tr>
+            <tr><td><strong class="cell-ip">Road Following</strong></td><td>Lane detection via edge detection + Hough transform</td><td>Lighting, occlusion</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Image Processing Paradigms</div>
+        <div class="two-col">
+          <div class="mini-card">
+            <div class="mini-title ip">Iconic Image Processing</div>
+            <ul class="sheet">
+              <li>Output is also an <strong>image</strong> (pixel → pixel)</li>
+              <li>Examples: filtering, edge detection, smoothing</li>
+              <li>Low-level processing</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <div class="mini-title ip">Multiscale Processing</div>
+            <ul class="sheet">
+              <li>Image pyramid or wavelets</li>
+              <li>Gaussian pyramid: successive smoothing + downsampling</li>
+              <li>Laplacian pyramid: difference between scales</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Video Tracking</div>
+        <ul class="sheet">
+          <li><strong>Mean Shift Tracking</strong>: Iteratively finds mode of feature distribution</li>
+          <li><strong>Kalman Filter</strong>: Predict-update cycle for tracking with noise</li>
+          <li><strong>Optical Flow (Lucas-Kanade)</strong>: Estimates pixel motion between frames</li>
+          <li><strong>Background Subtraction</strong>: Separates moving objects from static background</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Clustering Algorithms (Landmark Learning)</div>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Algorithm</th><th>Type</th><th>Key Idea</th><th>Limitation</th></tr>
+            <tr><td><strong class="cell-ip">K-means</strong></td><td>Hard assignment</td><td>Minimise intra-cluster variance; assign to nearest centroid</td><td>Must specify K; sensitive to init</td></tr>
+            <tr><td><strong class="cell-ip">EM Clustering</strong></td><td>Soft assignment</td><td>Probabilistic — E-step: compute responsibilities; M-step: update parameters</td><td>Slow; may converge to local max</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">K-means Algorithm Steps</div>
+        <ol class="steps">
+          <li>Choose <strong>K initial centroids</strong> (randomly or using K-means++)</li>
+          <li><strong>Assign</strong> each data point to nearest centroid (min Euclidean distance)</li>
+          <li><strong>Update</strong> centroids as mean of all assigned points</li>
+          <li>Repeat steps 2–3 until convergence (centroids stop changing)</li>
+        </ol>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Landmark Spatiograms</div>
+        <ul class="sheet">
+          <li>Combine <strong>histogram</strong> (appearance) + <strong>spatial distribution</strong> of features</li>
+          <li>More descriptive than plain histograms — encode where features occur</li>
+          <li>Used for <strong>robust landmark recognition</strong> in robotics</li>
+        </ul>
+      </div>
+
+      <div class="must-remember">
+        <div class="must-title">Must-Remember</div>
+        <ul>
+          <li><strong>K-means = hard, EM = soft</strong> — EM gives probability of belonging to each cluster, K-means forces exclusive assignment.</li>
+          <li><strong>ICP algorithm</strong> aligns laser scans by iteratively minimising point-to-point distances — converges to local minimum.</li>
+          <li>Multiscale processing using an <strong>image pyramid</strong> allows detection of features at multiple resolutions — critical for scale-invariant matching.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- IP Module V -->
+  <div class="module ip-content">
+    <div class="module-header ip-mod" onclick="toggle(this)">
+      <div>
+        <div class="module-num">Module V</div>
+        <div class="module-title ip">Robot Vision & ROS</div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="module-body open">
+
+      <div class="section">
+        <div class="section-title">ROS (Robot Operating System)</div>
+        <div class="def-box">
+          <div class="def-label">What is ROS?</div>
+          <strong>ROS</strong> is a flexible middleware framework for robot software development — provides tools, libraries, and conventions for distributed computation across robot hardware.
+        </div>
+        <ul class="sheet" style="margin-top:10px">
+          <li><strong>Nodes</strong>: Processes performing computation (e.g., camera driver, image processor)</li>
+          <li><strong>Topics</strong>: Named buses for message passing (publish/subscribe)</li>
+          <li><strong>Services</strong>: Synchronous request/response communication</li>
+          <li><strong>Master</strong>: roscore — provides naming and registration services</li>
+          <li><strong>Bag files</strong>: Record and replay topic data</li>
+        </ul>
+        <div class="tags">
+          <span class="tag tag-ip">roscore</span>
+          <span class="tag tag-ip">rosrun</span>
+          <span class="tag tag-ip">rostopic</span>
+          <span class="tag tag-ip">catkin</span>
+          <span class="tag tag-ip">rosbag</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Real vs Simulated Robots</div>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Property</th><th class="cell-ip">Real Robot</th><th class="cell-t">Simulated (Gazebo/Stage)</th></tr>
+            <tr><td><strong>Sensor noise</strong></td><td>Real, unpredictable</td><td>Configurable / optional</td></tr>
+            <tr><td><strong>Development speed</strong></td><td>Slow (hardware setup)</td><td>Fast (software only)</td></tr>
+            <tr><td><strong>Cost</strong></td><td>High</td><td>Free/low</td></tr>
+            <tr><td><strong>Fidelity</strong></td><td>Ground truth</td><td>Approximation of reality</td></tr>
+            <tr><td><strong>ROS integration</strong></td><td>Camera/sensor drivers</td><td>gazebo_ros plugins</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Vision Libraries</div>
+        <div class="two-col">
+          <div class="mini-card">
+            <div class="mini-title ip">OpenCV</div>
+            <ul class="sheet">
+              <li>Open-source computer vision library (C++, Python)</li>
+              <li>Image processing, feature detection, ML</li>
+              <li>Used via <strong>cv_bridge</strong> in ROS</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <div class="mini-title ip">OpenNI / PCL</div>
+            <ul class="sheet">
+              <li><strong>OpenNI</strong>: Interface for depth sensors (Kinect, RealSense)</li>
+              <li><strong>PCL</strong>: Point Cloud Library — 3D processing</li>
+              <li>Filtering, segmentation, registration of 3D data</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">ROS–OpenCV Bridge (cv_bridge)</div>
+        <ol class="steps">
+          <li>ROS camera driver publishes <strong>sensor_msgs/Image</strong> on a topic</li>
+          <li><strong>cv_bridge</strong> converts ROS image message → <code>cv::Mat</code> (OpenCV format)</li>
+          <li>Process image using <strong>OpenCV functions</strong></li>
+          <li>Convert back using <code>cv_bridge::CvImage</code> → publish result</li>
+        </ol>
+        <div class="tags" style="margin-top:10px">
+          <span class="tag tag-ip">cv_bridge</span>
+          <span class="tag tag-ip">image_transport</span>
+          <span class="tag tag-ip">sensor_msgs</span>
+          <span class="tag tag-g">cv::Mat</span>
+          <span class="tag tag-g">CvBridge::toCvCopy()</span>
+        </div>
+      </div>
+
+      <div class="must-remember">
+        <div class="must-title">Must-Remember</div>
+        <ul>
+          <li><strong>cv_bridge</strong> is the critical link between ROS and OpenCV — it converts <code>sensor_msgs/Image</code> to <code>cv::Mat</code> and back.</li>
+          <li>ROS uses a <strong>publish-subscribe architecture</strong> — nodes are decoupled and communicate through topics, enabling modular robot software design.</li>
+          <li><strong>PCL handles 3D point clouds</strong> (from depth cameras/LIDAR); OpenCV handles 2D images — they are complementary, not interchangeable.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SUBJECT 2: RENEWABLE ENERGY                 -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="subject-title re" style="margin-top: 52px;">
+    <span class="subject-icon">◈</span>
+    Subject 2 · Renewable Energy Systems
+  </div>
+
+  <!-- RE Module I -->
+  <div class="module" style="background: var(--card);">
+    <div class="module-header re-mod" onclick="toggle(this)">
+      <div>
+        <div class="module-num">Module I</div>
+        <div class="module-title re">Solar Radiation & Photovoltaics</div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="module-body open re-content">
+
+      <div class="section">
+        <div class="section-title">Solar Radiation Basics</div>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Parameter</th><th class="cell-re">Extra-Terrestrial</th><th class="cell-t">Terrestrial</th></tr>
+            <tr><td><strong>Location</strong></td><td>Above atmosphere</td><td>At Earth's surface</td></tr>
+            <tr><td><strong>Solar Constant</strong></td><td>1367 W/m²</td><td>Reduced (~1000 W/m² peak)</td></tr>
+            <tr><td><strong>Attenuation</strong></td><td>None</td><td>Absorption, scattering, reflection</td></tr>
+            <tr><td><strong>Components</strong></td><td>Direct (beam)</td><td>Beam + Diffuse + Reflected</td></tr>
+          </table>
+        </div>
+        <ul class="sheet" style="margin-top:10px">
+          <li><strong>Pyranometer</strong>: Measures global horizontal irradiance (GHI)</li>
+          <li><strong>Pyrheliometer</strong>: Measures direct normal irradiance (DNI)</li>
+          <li><strong>Sunshine recorder</strong>: Measures hours of bright sunshine</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Flat Plate Collectors</div>
+        <div class="two-col">
+          <div class="mini-card">
+            <div class="mini-title re">Liquid Type FPC</div>
+            <ul class="sheet">
+              <li>Absorber plate + tubes carrying liquid</li>
+              <li>Glazing reduces convection losses</li>
+              <li>Applications: <strong>water heating, space heating</strong></li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <div class="mini-title re">Air Type FPC</div>
+            <ul class="sheet">
+              <li>Air flows over/under absorber plate</li>
+              <li>Lower efficiency (poor heat transfer)</li>
+              <li>Applications: <strong>crop drying, space heating</strong></li>
+            </ul>
+          </div>
+        </div>
+        <div class="def-box re-def" style="margin-top:12px">
+          <div class="def-label">Hottel-Whillier-Bliss Equation</div>
+          <span class="formula">Q_u = A_c [F_R (S - U_L(T_in - T_a))]</span><br>
+          where F_R = heat removal factor, S = absorbed solar radiation, U_L = overall loss coefficient
+        </div>
+        <ul class="sheet" style="margin-top:8px">
+          <li><strong>Selective coating</strong>: High αₛ (solar absorptance) + Low ε (thermal emittance) — e.g., Black chrome, Titanium nitride</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Solar Concentrators</div>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Type</th><th>Concentration Ratio</th><th>Temp Range</th><th>Tracking</th></tr>
+            <tr><td><strong class="cell-re">Parabolic Trough (PTC)</strong></td><td>10–100</td><td>100–400°C</td><td>1-axis</td></tr>
+            <tr><td><strong class="cell-re">Compound Parabolic (CPC)</strong></td><td>1–10</td><td>60–200°C</td><td>Seasonal/none</td></tr>
+            <tr><td><strong class="cell-re">Parabolic Dish</strong></td><td>500–3000</td><td>200–700°C</td><td>2-axis</td></tr>
+            <tr><td><strong class="cell-re">Central Receiver (Tower)</strong></td><td>200–1000</td><td>500–1000°C</td><td>2-axis (heliostats)</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Photovoltaics (PV)</div>
+        <div class="def-box re-def">
+          <div class="def-label">Photovoltaic Effect</div>
+          When photons with <strong>energy ≥ bandgap (Eg)</strong> hit a p-n junction, they generate electron-hole pairs → EMF is produced across the junction.
+        </div>
+        <ul class="sheet" style="margin-top:10px">
+          <li><strong>Fill Factor (FF)</strong>: <span class="formula">FF = P_max / (V_oc × I_sc)</span> — quality measure of solar cell (ideal FF → 1)</li>
+          <li><strong>Efficiency η</strong>: <span class="formula">η = P_max / (G × A)</span></li>
+          <li>Technologies: <strong>Monocrystalline Si</strong> (20–25%) → <strong>Polycrystalline</strong> (15–18%) → <strong>Thin-film</strong> (8–13%) → <strong>Organic PV</strong> (5–12%)</li>
+          <li><strong>MPPT</strong>: Maximum Power Point Tracking — operates PV at V_mp, I_mp</li>
+        </ul>
+        <div class="tags">
+          <span class="tag tag-re">V_oc (open-circuit voltage)</span>
+          <span class="tag tag-re">I_sc (short-circuit current)</span>
+          <span class="tag tag-re">Fill Factor</span>
+          <span class="tag tag-g">MPPT</span>
+        </div>
+      </div>
+
+      <div class="must-remember">
+        <div class="must-title">Must-Remember</div>
+        <ul>
+          <li><strong>Solar constant = 1367 W/m²</strong> (extra-terrestrial); terrestrial peak ≈ 1000 W/m² — difference due to atmospheric attenuation.</li>
+          <li><strong>Selective coating</strong> is essential for efficient solar collectors: high absorptance for short-wave solar radiation, low emittance for long-wave IR losses.</li>
+          <li><strong>Fill Factor</strong> quantifies how close a cell is to ideal — FF × V_oc × I_sc = P_max. Higher FF = better cell quality.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- RE Module II -->
+  <div class="module re-content">
+    <div class="module-header re-mod" onclick="toggle(this)">
+      <div>
+        <div class="module-num">Module II</div>
+        <div class="module-title re">Wind Energy</div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="module-body open">
+
+      <div class="section">
+        <div class="section-title">Wind Speed Statistics</div>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Distribution</th><th>Formula / Parameters</th><th>Use</th></tr>
+            <tr><td><strong class="cell-re">Weibull</strong></td><td><span class="formula">f(v) = (k/c)(v/c)^{k-1} exp[-(v/c)^k]</span><br>k = shape, c = scale</td><td>Most accurate for wind — <strong>preferred</strong></td></tr>
+            <tr><td><strong class="cell-re">Rayleigh</strong></td><td>Special case of Weibull with k=2; only needs mean wind speed</td><td>Quick estimates</td></tr>
+            <tr><td><strong class="cell-re">Normal</strong></td><td>Symmetric bell curve; poor fit for wind</td><td>Rarely used for wind</td></tr>
+          </table>
+        </div>
+        <ul class="sheet" style="margin-top:10px">
+          <li><strong>Anemometer</strong>: Measures wind speed; <strong>Wind vane</strong>: measures direction</li>
+          <li><strong>Wind rose</strong>: Polar diagram showing frequency of wind direction</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Wind Power Fundamentals</div>
+        <div class="def-box re-def">
+          <div class="def-label">Betz Limit</div>
+          Maximum theoretical power extractable from wind: <strong>Cp_max = 16/27 ≈ 59.3%</strong><br>
+          Power in wind: <span class="formula">P = ½ ρ A v³</span> where ρ = air density, A = swept area, v = wind speed
+        </div>
+        <ul class="sheet" style="margin-top:8px">
+          <li><strong>Power Coefficient Cp</strong>: Fraction of available wind power extracted (max 0.593)</li>
+          <li><strong>Tip Speed Ratio (TSR) λ</strong>: <span class="formula">λ = ω·R / v</span> — optimal TSR gives max Cp</li>
+          <li><strong>Capacity Factor</strong>: Ratio of actual energy output to rated output over a period (typically 25–45%)</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="section-title">HAWT vs VAWT Comparison</div>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Property</th><th class="cell-re">HAWT (Horizontal Axis)</th><th class="cell-t">VAWT (Vertical Axis)</th></tr>
+            <tr><td><strong>Efficiency</strong></td><td>Higher (35–45%)</td><td>Lower (25–35%)</td></tr>
+            <tr><td><strong>Wind direction</strong></td><td>Must face wind (yaw system)</td><td>Omnidirectional</td></tr>
+            <tr><td><strong>Installation</strong></td><td>Tall tower required</td><td>Low, near-ground</td></tr>
+            <tr><td><strong>Maintenance</strong></td><td>Difficult (nacelle at top)</td><td>Easy (generator at base)</td></tr>
+            <tr><td><strong>Noise</strong></td><td>Higher</td><td>Lower</td></tr>
+            <tr><td><strong>Examples</strong></td><td>Most large wind farms</td><td>Darrieus, Savonius</td></tr>
+            <tr><td><strong>Starting</strong></td><td>Self-starting</td><td>May need external start</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Power Curve of Wind Turbine</div>
+        <ul class="sheet">
+          <li><strong>Cut-in speed</strong> (~3–4 m/s): Minimum speed to generate power</li>
+          <li><strong>Rated speed</strong> (~12–15 m/s): Speed at which rated power is reached</li>
+          <li><strong>Cut-out speed</strong> (~25 m/s): Maximum safe speed; turbine shuts down</li>
+          <li>Between rated and cut-out: <strong>pitch control</strong> limits power to rated value</li>
+        </ul>
+      </div>
+
+      <div class="must-remember">
+        <div class="must-title">Must-Remember</div>
+        <ul>
+          <li><strong>Betz limit = 59.3%</strong> — no wind turbine can extract more than this regardless of design; practical Cp is 35–45%.</li>
+          <li>Wind power ∝ <strong>v³</strong> (cube of wind speed) — doubling wind speed = 8× the power available. This is why site selection is critical.</li>
+          <li><strong>Weibull distribution</strong> (with parameters k and c) is the standard for characterising wind regimes — Rayleigh is the simplified version (k=2).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- RE Module III -->
+  <div class="module re-content">
+    <div class="module-header re-mod" onclick="toggle(this)">
+      <div>
+        <div class="module-num">Module III</div>
+        <div class="module-title re">Biomass Energy</div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="module-body open">
+
+      <div class="section">
+        <div class="section-title">C3 vs C4 Plants</div>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Property</th><th class="cell-g">C3 Plants</th><th class="cell-re">C4 Plants</th></tr>
+            <tr><td><strong>CO₂ fixation</strong></td><td>Calvin cycle directly (3-C compound)</td><td>Pre-fixation into 4-C compound, then Calvin</td></tr>
+            <tr><td><strong>Efficiency</strong></td><td>Lower (~2%)</td><td>Higher (~4–5%)</td></tr>
+            <tr><td><strong>Hot/dry climates</strong></td><td>Poor performance</td><td>Excellent (reduces photorespiration)</td></tr>
+            <tr><td><strong>Examples</strong></td><td>Wheat, rice, soybean</td><td>Maize, sugarcane, sorghum</td></tr>
+            <tr><td><strong>Biomass yield</strong></td><td>Lower</td><td>Higher</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Biomass Conversion Routes</div>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Route</th><th>Processes</th><th>Products</th></tr>
+            <tr><td><strong class="cell-re">Thermochemical</strong></td><td>Combustion, Pyrolysis, Gasification, Liquefaction</td><td>Heat, char, syngas, bio-oil</td></tr>
+            <tr><td><strong class="cell-re">Biochemical</strong></td><td>Anaerobic digestion, Fermentation</td><td>Biogas, ethanol</td></tr>
+            <tr><td><strong class="cell-re">Chemical</strong></td><td>Transesterification</td><td>Biodiesel</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Anaerobic Digestion & Biogas</div>
+        <div class="def-box re-def">
+          <div class="def-label">Definition</div>
+          <strong>Anaerobic digestion</strong>: Breakdown of organic matter by microorganisms in the <em>absence of oxygen</em> → produces <strong>biogas (60–70% CH₄ + 30–40% CO₂)</strong>
+        </div>
+        <div class="section-title" style="margin-top:12px">Biogas Production Stages</div>
+        <ol class="steps re-steps">
+          <li><strong>Hydrolysis</strong>: Complex organic matter → simple soluble compounds (sugars, amino acids)</li>
+          <li><strong>Acidogenesis</strong>: Fermentative bacteria → volatile fatty acids, alcohols, CO₂, H₂</li>
+          <li><strong>Acetogenesis</strong>: Acids → acetic acid + H₂ + CO₂</li>
+          <li><strong>Methanogenesis</strong>: Methanogens → CH₄ + CO₂ (biogas)</li>
+        </ol>
+        <div class="two-col" style="margin-top:12px">
+          <div class="mini-card">
+            <div class="mini-title re">Fixed Dome Digester</div>
+            <ul class="sheet">
+              <li>Rigid, fixed gas holder</li>
+              <li>No moving parts</li>
+              <li>Variable gas pressure</li>
+              <li>Low cost; common in India</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <div class="mini-title re">Floating Drum Digester</div>
+            <ul class="sheet">
+              <li>Floating steel drum as gas holder</li>
+              <li>Constant gas pressure</li>
+              <li>Higher maintenance</li>
+              <li>Govardhan/KVIC design</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Biomass Gasification</div>
+        <ul class="sheet">
+          <li><strong>Gasification</strong>: Partial combustion of biomass at high temp → <strong>producer gas (syngas)</strong>: CO + H₂ + CH₄ + CO₂ + N₂</li>
+          <li><strong>Downdraft gasifier</strong>: Air flows downward; cleaner gas (less tar) — preferred for engines</li>
+          <li><strong>Updraft gasifier</strong>: Air flows upward; more tar — used for heat applications</li>
+          <li><strong>Key reactions</strong>: Boudouard reaction, Water-gas reaction, Methanation</li>
+        </ul>
+      </div>
+
+      <div class="must-remember">
+        <div class="must-title">Must-Remember</div>
+        <ul>
+          <li>Biogas production has <strong>4 stages: Hydrolysis → Acidogenesis → Acetogenesis → Methanogenesis</strong> — methanogenesis is the rate-limiting step.</li>
+          <li><strong>C4 plants</strong> (maize, sugarcane) are better for biomass energy — higher photosynthetic efficiency due to reduced photorespiration.</li>
+          <li><strong>Downdraft gasifier produces cleaner syngas</strong> (less tar) than updraft — critical for engine applications where tar clogs the system.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- RE Module IV -->
+  <div class="module re-content">
+    <div class="module-header re-mod" onclick="toggle(this)">
+      <div>
+        <div class="module-num">Module IV</div>
+        <div class="module-title re">Small Hydro & Ocean Energy</div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="module-body open">
+
+      <div class="section">
+        <div class="section-title">Small Hydropower Classification</div>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Category</th><th>Power Range</th><th>Key Feature</th></tr>
+            <tr><td><strong class="cell-re">Micro</strong></td><td>&lt; 100 kW</td><td>Run-of-river; minimal civil works</td></tr>
+            <tr><td><strong class="cell-re">Mini</strong></td><td>100 kW – 1 MW</td><td>Small weir/reservoir</td></tr>
+            <tr><td><strong class="cell-re">Small</strong></td><td>1 MW – 25 MW</td><td>Significant civil infrastructure</td></tr>
+          </table>
+        </div>
+        <div class="def-box re-def" style="margin-top:10px">
+          <div class="def-label">Hydropower Formula</div>
+          <span class="formula">P = η × ρ × g × Q × H</span><br>
+          η = efficiency, ρ = water density (1000 kg/m³), Q = flow rate (m³/s), H = head (m)
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Turbine Selection</div>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Turbine</th><th>Type</th><th>Head Range</th><th>Specific Speed</th></tr>
+            <tr><td><strong class="cell-re">Pelton</strong></td><td>Impulse</td><td>High (>300 m)</td><td>Low (4–70)</td></tr>
+            <tr><td><strong class="cell-re">Francis</strong></td><td>Reaction</td><td>Medium (50–300 m)</td><td>Medium (60–300)</td></tr>
+            <tr><td><strong class="cell-re">Kaplan</strong></td><td>Reaction (axial)</td><td>Low (&lt;50 m)</td><td>High (300–900)</td></tr>
+            <tr><td><strong class="cell-re">Crossflow (Banki-Michell)</strong></td><td>Impulse</td><td>2–200 m</td><td>Wide range</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Ocean Energy Resources</div>
+        <div class="two-col">
+          <div class="mini-card">
+            <div class="mini-title re">OTEC (Ocean Thermal)</div>
+            <ul class="sheet">
+              <li>Uses <strong>temperature difference</strong> between surface (25°C) and deep water (5°C)</li>
+              <li>Minimum ΔT = <strong>20°C</strong> required</li>
+              <li><strong>Closed-cycle</strong>: Ammonia as working fluid; <strong>Open-cycle</strong>: seawater itself evaporates</li>
+              <li>Carnot efficiency very low (~3–5%)</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <div class="mini-title re">Wave & Tidal Energy</div>
+            <ul class="sheet">
+              <li><strong>Wave energy</strong>: Captures oscillatory motion of ocean surface</li>
+              <li><strong>Tidal barrage</strong>: Dam-like structure in tidal estuary; uses head difference</li>
+              <li><strong>Tidal stream</strong>: Underwater turbines in tidal currents (like wind turbines)</li>
+              <li>Tidal energy is <strong>predictable</strong>; wave energy is variable</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="must-remember">
+        <div class="must-title">Must-Remember</div>
+        <ul>
+          <li><strong>Pelton = high head, Kaplan = low head, Francis = medium head</strong> — match turbine to site head for maximum efficiency.</li>
+          <li>OTEC requires <strong>minimum 20°C temperature difference</strong> between surface and deep ocean — available in tropical regions (20°N–20°S).</li>
+          <li>Hydro power <strong>P ∝ Q × H</strong> — increasing head (by raising dam) or flow rate both increase power output proportionally.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- RE Module V -->
+  <div class="module re-content">
+    <div class="module-header re-mod" onclick="toggle(this)">
+      <div>
+        <div class="module-num">Module V</div>
+        <div class="module-title re">Geothermal, Hydrogen & Fuel Cells</div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="module-body open">
+
+      <div class="section">
+        <div class="section-title">Geothermal Energy</div>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Resource Type</th><th>Temperature</th><th>Use</th></tr>
+            <tr><td><strong class="cell-re">Hydrothermal — Vapour-dominated</strong></td><td>>240°C</td><td>Direct electricity generation</td></tr>
+            <tr><td><strong class="cell-re">Hydrothermal — Liquid-dominated</strong></td><td>150–240°C</td><td>Flash steam plants</td></tr>
+            <tr><td><strong class="cell-re">Low-temperature</strong></td><td>&lt;150°C</td><td>Direct use (heating, drying)</td></tr>
+            <tr><td><strong class="cell-re">Hot Dry Rock (HDR/EGS)</strong></td><td>150–300°C</td><td>Enhanced Geothermal Systems</td></tr>
+            <tr><td><strong class="cell-re">Geopressured</strong></td><td>150–180°C</td><td>Brine + methane extraction</td></tr>
+          </table>
+        </div>
+        <ul class="sheet" style="margin-top:10px">
+          <li><strong>Geothermal gradient</strong>: ~30°C per km depth; origin: radioactive decay + primordial heat</li>
+          <li><strong>Site selection</strong>: Tectonic plate boundaries, volcanic regions, hot springs indicators</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Hydrogen Energy</div>
+        <ul class="sheet">
+          <li><strong>Highest energy density</strong> by mass (120 MJ/kg vs 44 MJ/kg for gasoline)</li>
+          <li><strong>Production methods</strong>:
+            <br>— <strong>Steam Methane Reforming (SMR)</strong>: CH₄ + H₂O → CO + 3H₂ (most common, grey H₂)
+            <br>— <strong>Electrolysis</strong>: 2H₂O → 2H₂ + O₂ (green H₂ if renewable electricity)
+            <br>— <strong>Biomass gasification</strong>: Thermochemical route</li>
+          <li><strong>Hydrogen storage</strong>: Compressed gas (350–700 bar), liquid H₂ (-253°C), metal hydrides, chemical hydrides</li>
+          <li><strong>Colour coding</strong>: Green (electrolysis + renewable) | Grey (SMR, no CCS) | Blue (SMR + CCS)</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Fuel Cell Types Comparison</div>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Type</th><th>Electrolyte</th><th>Temp</th><th>Efficiency</th><th>Application</th></tr>
+            <tr><td><strong class="cell-re">PEMFC</strong></td><td>Polymer membrane (Nafion)</td><td>60–80°C</td><td>50–60%</td><td>Vehicles, portable</td></tr>
+            <tr><td><strong class="cell-re">SOFC</strong></td><td>Ceramic (ZrO₂)</td><td>800–1000°C</td><td>55–65%</td><td>Stationary power</td></tr>
+            <tr><td><strong class="cell-re">MCFC</strong></td><td>Molten carbonate</td><td>650°C</td><td>50–60%</td><td>Industrial, utility</td></tr>
+            <tr><td><strong class="cell-re">PAFC</strong></td><td>Phosphoric acid</td><td>150–200°C</td><td>40–45%</td><td>Combined heat & power</td></tr>
+            <tr><td><strong class="cell-re">AFC</strong></td><td>Aqueous KOH</td><td>60–90°C</td><td>60–70%</td><td>Space (Apollo missions)</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Fuel Cell Working Principle</div>
+        <ol class="steps re-steps">
+          <li><strong>Fuel (H₂)</strong> fed to anode; <strong>oxidant (O₂/air)</strong> fed to cathode</li>
+          <li>At anode: <span class="formula">H₂ → 2H⁺ + 2e⁻</span> (oxidation)</li>
+          <li>Electrons flow through <strong>external circuit</strong> → useful electrical work</li>
+          <li>H⁺ ions migrate through <strong>electrolyte</strong> to cathode</li>
+          <li>At cathode: <span class="formula">½O₂ + 2H⁺ + 2e⁻ → H₂O</span> (reduction)</li>
+          <li>Overall: <span class="formula">H₂ + ½O₂ → H₂O + electrical energy + heat</span></li>
+        </ol>
+        <div class="def-box re-def" style="margin-top:10px">
+          <div class="def-label">Thermodynamics</div>
+          Max theoretical efficiency: <span class="formula">η_th = ΔG / ΔH = 1 - TΔS/ΔH</span><br>
+          At 25°C for H₂/O₂: η_th ≈ 83%; actual efficiency lower due to polarization losses.
+        </div>
+      </div>
+
+      <div class="must-remember">
+        <div class="must-title">Must-Remember</div>
+        <ul>
+          <li><strong>PEMFC</strong> is dominant for transport (low temp, quick start) while <strong>SOFC</strong> is best for high-efficiency stationary power (operates at 800–1000°C — allows CHP).</li>
+          <li>Fuel cells are <strong>not heat engines</strong> — they're not bound by Carnot efficiency. They convert chemical energy directly to electrical energy via electrochemical reactions.</li>
+          <li>Geothermal origin: <strong>radioactive decay of U, Th, K</strong> + Earth's primordial heat — renewable on human timescales only if extraction ≤ replenishment rate.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /wrapper -->
+
+<script>
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.chevron');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  body.style.display = isOpen ? 'none' : 'block';
+  chevron.classList.toggle('open', !isOpen);
+}
+
+let allOpen = true;
+function toggleAll() {
+  const bodies = document.querySelectorAll('.module-body');
+  const chevrons = document.querySelectorAll('.chevron');
+  allOpen = !allOpen;
+  bodies.forEach(b => {
+    b.classList.toggle('open', allOpen);
+    b.style.display = allOpen ? 'block' : 'none';
+  });
+  chevrons.forEach(c => c.classList.toggle('open', allOpen));
+  document.querySelector('.toggle-all').textContent = allOpen ? 'Collapse All' : 'Expand All';
+}
+
+// init: all open
+document.querySelectorAll('.module-body').forEach(b => { b.style.display = 'block'; });
+document.querySelectorAll('.chevron').forEach(c => c.classList.add('open'));
+</script>
+</body>
+</html>
